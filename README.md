@@ -76,7 +76,13 @@ Not listed (the client can still describe them in the "Other contract" field or 
 
 If the cart holds a product or addon from the *Products without a right of withdrawal* setting, the checkout page shows a warning naming them (in the customer's language) and a checkbox: the customer expressly requests immediate performance and acknowledges that the right of withdrawal does not apply to them. The order cannot be placed until it is ticked (`required` in the browser, and checked again on the server with `ShoppingCartValidateCheckout`). The acknowledgement goes into the activity log with the order and the client: `Withdrawal: order N placed with the acknowledgement that the right of withdrawal does not apply to: …`.
 
-The checkbox is part of the hook output of the checkout page (`{$hookOutput}`), which must be inside the checkout form, as it is in `standard_cart`. A cart template that does not show the hook output would block every order with such a product. Domains are not covered here.
+The checkbox is part of the hook output of the checkout page, so it depends on the cart template (order form):
+
+- The template must show the hook output (`{foreach $hookOutput as $output}`) **inside the checkout form**, between `<form … id="frmCheckout">` and `</form>` in `templates/orderforms/<template>/checkout.tpl`. WHMCS's `standard_cart` does this; check it in any other or customised cart template (also after a WHMCS update that replaces the template).
+- If the hook output is missing, the checkbox never appears but the server still requires it: **every order with such a product is refused.** If it is shown outside the form, ticking it has no effect and the result is the same.
+- The items are read from the cart session (`$_SESSION['cart']`), which WHMCS does not document (see [Compatibility](#compatibility)).
+
+Domains are not covered here.
 
 ### Ticket
 
@@ -180,6 +186,8 @@ Written for WHMCS 8.13 on PHP 8.1+ (enums, readonly properties), using documente
 | `Smarty` class (Smarty 3/4) | rendering direct mails | simple built-in renderer |
 | Captcha setting names in `tblconfiguration` | guest captcha | no captcha (honeypot + rate limit) |
 | Addon template in `templates/clientarea.tpl` | client page | as WHMCS's official sample addon |
+| Cart session `$_SESSION['cart']` (`products[].pid`, `products[].addons`, `addons[].id`) | products without a right of withdrawal in the cart | no warning and no checkbox at checkout; orders go through without the acknowledgement |
+| `{$hookOutput}` inside the checkout form of the cart template (as in `standard_cart`) | the acknowledgement checkbox at checkout | orders with products without a right of withdrawal cannot be placed |
 
 WHMCS 9 moves to Smarty 4 and PHP 8.2+; the templates use no removed Smarty features.
 
@@ -202,6 +210,7 @@ On a staging copy, or on the live system with a test client account:
 - The list covers new orders (services and addons; domains and the excluded products are left out on purpose). Renewals, upgrades and staff-created items are handled through the free-text field or the guest form.
 - The start of an item comes from the activity log; if WHMCS's wording of these lines changes in an update, or an entry is missing, the payment or order date is used, which can give a shorter period. Staff should then accept statements that arrive a little later, and the log prefixes in `lib/Eligibility.php` (`LOG_PREFIXES`) should be updated.
 - The page template is the module's own (`templates/clientarea.tpl`, Bootstrap 4, for themes based on twenty-one).
+- The checkout acknowledgement needs a cart template that shows the hook output inside the checkout form (see [Checkout](#checkout-products-without-a-right-of-withdrawal)); check custom cart templates before listing products in *Products without a right of withdrawal*.
 - The admin area is English only.
 
 ## Releases
