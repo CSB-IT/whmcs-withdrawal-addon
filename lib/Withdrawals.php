@@ -137,7 +137,7 @@ final class Withdrawals
         $accountEmail = (string) Capsule::table('tblclients')->where('id', $clientId)->value('email');
 
         $created = self::record($declaration, $actor, [['verification_requested', 'Confirmation link for the account address ' . $accountEmail
-            . ' (client #' . $clientId . '), valid until ' . Clock::formatAdmin($expires) . ' Budapest time']], [
+            . ' (client #' . $clientId . '), valid until ' . Clock::formatAdmin($expires) . ' ' . Clock::zoneName()]], [
             'matched_client_id' => $clientId,
             'verification_status' => Verification::Pending->value,
             'verification_email' => $accountEmail,

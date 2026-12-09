@@ -20,7 +20,7 @@ final class StaffText
         $lines = [];
         $lines[] = '**Withdrawal statement ' . $declaration->reference . '** (online withdrawal function, ' . strtolower($source->label()) . ')';
         $lines[] = '';
-        $lines[] = '- Submitted: ' . Clock::formatAdmin($submitted) . ' Budapest time (' . $declaration->submitted_at . ' UTC). This is the time that counts for the deadline, also when the confirmation comes later.';
+        $lines[] = '- Submitted: ' . Clock::formatAdmin($submitted) . ' ' . Clock::zoneName() . ' (' . $declaration->submitted_at . ' UTC). This is the time that counts for the deadline, also when the confirmation comes later.';
         $lines[] = '- From: ' . self::literal($declaration->name) . ', ' . self::literal($declaration->email);
         $lines[] = '- Verification: ' . self::verification($declaration, true);
         $lines[] = '- Receipt: ' . self::receipt($declaration);

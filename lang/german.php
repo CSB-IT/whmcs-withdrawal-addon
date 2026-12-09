@@ -97,4 +97,3 @@ $_ADDONLANG['cart_excluded_error'] = 'Um die Bestellung abzuschließen, bestäti
 
 $_ADDONLANG['date_format'] = 'd.m.Y';
 $_ADDONLANG['datetime_format'] = 'd.m.Y H:i:s';
-$_ADDONLANG['timezone_suffix'] = '(Budapester Zeit)';

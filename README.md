@@ -4,7 +4,7 @@ A WHMCS addon that provides the online withdrawal function: customers can withdr
 
 Public, stable address (for your terms of service): **`https://<your-whmcs>/index.php?m=withdrawal`**
 
-It was written for a Hungarian hosting provider and is shared as it is: the client area speaks Hungarian, English, German and Slovenian, times are shown in Europe/Budapest (`lib/Clock.php`), and the legal notes below follow the EU directive and the Hungarian decree. This is not legal advice: check that the module fits your own terms of service and jurisdiction.
+It was written for a Hungarian hosting provider and is shared as it is: the client area speaks Hungarian, English, German and Slovenian, and the legal notes below follow the EU directive and the Hungarian decree. This is not legal advice: check that the module fits your own terms of service and jurisdiction.
 
 ## Legal basis
 
@@ -19,7 +19,7 @@ How the module meets each requirement:
 | Continuously available, prominent, easy to access during the period | Footer link on every page; menu item under Support; box with a button on the service page while that service is within the period; the guest form is always available |
 | Statement: name, contract identification, e-mail for the acknowledgement (provide **or confirm**) | Logged in: name and e-mail filled in (editable), items listed with checkboxes, "whole order" option. Guest: name, e-mail, order number, proforma/invoice number, domain, free text |
 | Confirmation function labelled "elállás megerősítése" / "confirm withdrawal" / "Widerruf bestätigen" / "potrdi odstop od pogodbe" | The only submit button of the form |
-| Acknowledgement on a durable medium, without undue delay, with the content and the date and time of submission | E-mail "Withdrawal Receipt" sent immediately: full text, items, contact, reference, date and time (Europe/Budapest), refund sentence |
+| Acknowledgement on a durable medium, without undue delay, with the content and the date and time of submission | E-mail "Withdrawal Receipt" sent immediately: full text, items, contact, reference, date and time (server time zone), refund sentence |
 | Statement sent before the deadline counts as in time | The submission time is stored (UTC) and never changes, also when confirmation comes later; the admin page shows "in time / late" per order |
 | Recital 37: no re-identification when logged in; partial withdrawal; links to the function | Logged-in owner needs no further check; items can be chosen one by one; `index.php?m=withdrawal&item=service:123` preselects an item |
 | No reason, no retention offer, no pop-up (dark patterns) | No reason field, no extra step, no modal: one form, one button |
@@ -55,7 +55,9 @@ A one-time link (`index.php?m=withdrawal&action=verify&code=…`, 256-bit random
 
 ### The withdrawal period
 
-14 days from the conclusion of the contract. The module assumes terms of service under which the contract is concluded when the order is accepted, signalled by starting the service. WHMCS's own *Accept Order* step is **not** that moment: staff often accept orders in batches, weeks after the services started. So the period runs **per item, from when it was started**, and ends at the end of the 14th day after that day (Europe/Budapest).
+14 days from the conclusion of the contract. The module assumes terms of service under which the contract is concluded when the order is accepted, signalled by starting the service. WHMCS's own *Accept Order* step is **not** that moment: staff often accept orders in batches, weeks after the services started. So the period runs **per item, from when it was started**, and ends at the end of the 14th day after that day.
+
+**Time zone:** times shown to customers and staff, and the midnight that ends the period, are in the server's time zone: PHP's `date.timezone` (php.ini), which WHMCS also uses for its own dates. Set it to your business's zone (e.g. `Europe/Budapest`); customer texts show the time without a zone name, the admin page and ticket notes name the zone. Changing it later moves the deadlines of items not withdrawn yet, but not the stored times of statements (kept in UTC).
 
 The start is the first matching activity log entry WHMCS itself writes after the order:
 
@@ -132,7 +134,7 @@ Two WHMCS **General** templates, created on activation in Hungarian (master), En
 | Withdrawal Receipt | the address in the statement | right after submission; again from the addon page |
 | Withdrawal Confirmation Request | the registered address of the client account | guest statement with an identified account, or a logged-in client giving another address; again from the addon page |
 
-Merge fields: `{$withdrawal_reference}`, `{$withdrawal_name}`, `{$withdrawal_email}`, `{$withdrawal_submitted}` (date and time, Budapest), `{$withdrawal_items}` (HTML list), `{$withdrawal_identification}` (HTML list), `{$withdrawal_statement}` (full text, HTML; the receipt uses only this, as it contains everything), `{$withdrawal_url}`. The confirmation request also has `{$withdrawal_verify_url}`, `{$withdrawal_verify_expires}` and `{$withdrawal_has_details}`; in it `{$withdrawal_identification}` leaves out the sender's free text and `{$withdrawal_statement}` is empty, so a stranger's words never reach the account holder in the company's name. All values are HTML-escaped.
+Merge fields: `{$withdrawal_reference}`, `{$withdrawal_name}`, `{$withdrawal_email}`, `{$withdrawal_submitted}` (date and time, server time zone), `{$withdrawal_items}` (HTML list), `{$withdrawal_identification}` (HTML list), `{$withdrawal_statement}` (full text, HTML; the receipt uses only this, as it contains everything), `{$withdrawal_url}`. The confirmation request also has `{$withdrawal_verify_url}`, `{$withdrawal_verify_expires}` and `{$withdrawal_has_details}`; in it `{$withdrawal_identification}` leaves out the sender's free text and `{$withdrawal_statement}` is empty, so a stranger's words never reach the account holder in the company's name. All values are HTML-escaped.
 
 The Order Confirmation e-mail gets `{$withdrawal_notice}` (HTML sentence with the link) and `{$withdrawal_url}` from the `EmailPreSend` hook.
 
@@ -195,7 +197,7 @@ WHMCS 9 moves to Smarty 4 and PHP 8.2+; the templates use no removed Smarty feat
 
 On a staging copy, or on the live system with a test client account:
 
-1. As a guest: footer link → form → send with a made-up order number. Check: confirmation page, receipt e-mail (content, Budapest time), guest ticket in the department with the internal note, addon page "No account found".
+1. As a guest: footer link → form → send with a made-up order number. Check: confirmation page, receipt e-mail (content, time in the server's time zone), guest ticket in the department with the internal note, addon page "No account found".
 2. As a guest with the test account's e-mail address **and** a real order number of it: receipt to the given address, confirmation request to the account's address (the link opens a page without the code in the address bar), confirm; check the ticket note and the addon page ("Verified").
 3. As a guest with only the order number: no confirmation request; the addon page names the possible client; send the link from there.
 4. As a guest with the captcha blocked in the browser (e.g. an ad blocker on google.com): the page says the acknowledgement follows; the addon page shows the receipt as held; send it from there.

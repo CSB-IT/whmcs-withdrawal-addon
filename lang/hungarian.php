@@ -96,4 +96,3 @@ $_ADDONLANG['cart_excluded_error'] = 'A rendelés leadásához jelöld be, hogy 
 
 $_ADDONLANG['date_format'] = 'Y. m. d.';
 $_ADDONLANG['datetime_format'] = 'Y. m. d. H:i:s';
-$_ADDONLANG['timezone_suffix'] = '(budapesti idő)';

@@ -190,7 +190,7 @@ final class AdminController
             . '</form>';
 
         echo '<div class="tablebg"><table class="datatable" width="100%" border="0" cellspacing="1" cellpadding="3"><tr>'
-            . '<th>Reference</th><th>Submitted (Budapest)</th><th>Source</th><th>Name / e-mail</th><th>Client</th><th>Items</th><th>Verification</th><th>Status</th><th>Ticket</th></tr>';
+            . '<th>Reference</th><th>Submitted (' . Html::e(Clock::zoneName()) . ')</th><th>Source</th><th>Name / e-mail</th><th>Client</th><th>Items</th><th>Verification</th><th>Status</th><th>Ticket</th></tr>';
         if (!$rows) {
             echo '<tr><td colspan="9" align="center">No statements.</td></tr>';
         }
@@ -262,7 +262,7 @@ final class AdminController
             : ((int) $row->user_id ? ' (logged in as user #' . (int) $row->user_id . ', not the account owner)' : ''));
         echo '<div class="row"><div class="col-md-7">';
         echo '<h3>Statement</h3><table class="form" width="100%" cellspacing="2" cellpadding="3">'
-            . $this->tr('Submitted', Html::e(Clock::formatAdmin($submitted)) . ' Budapest time <small>(' . Html::e($row->submitted_at) . ' UTC)</small>')
+            . $this->tr('Submitted', Html::e(Clock::formatAdmin($submitted) . ' ' . Clock::zoneName()) . ' <small>(' . Html::e($row->submitted_at) . ' UTC)</small>')
             . $this->tr('Refund due', 'by ' . Html::e(Clock::formatAdmin(Withdrawals::refundDue($row), false)) . ', to the original payment method')
             . $this->tr('Source', Html::e($sourceText))
             . $this->tr('Name', Html::e($row->name))
@@ -335,7 +335,7 @@ final class AdminController
 
         echo '<h3>Ticket</h3><p>' . ((int) $row->ticket_id ? $this->ticketLink($row) : 'none ' . $this->button('open_ticket', $id, 'Open a ticket', 'btn-xs btn-default')) . '</p>';
 
-        echo '<h3>Event log</h3><table class="datatable" width="100%" cellspacing="1" cellpadding="3"><tr><th>Time (Budapest)</th><th>By</th><th>Event</th></tr>';
+        echo '<h3>Event log</h3><table class="datatable" width="100%" cellspacing="1" cellpadding="3"><tr><th>Time (' . Html::e(Clock::zoneName()) . ')</th><th>By</th><th>Event</th></tr>';
         foreach (Repository::events($id) as $event) {
             echo '<tr><td style="white-space:nowrap">' . Html::e(Clock::formatAdmin(Clock::fromUtc($event->created_at))) . '</td><td>' . Html::e($event->actor) . '</td><td><strong>'
                 . Html::e($event->event) . '</strong>' . ((string) $event->details !== '' ? '<br><small>' . nl2br(Html::e($event->details)) . '</small>' : '') . '</td></tr>';

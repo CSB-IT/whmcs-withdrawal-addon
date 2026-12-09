@@ -96,4 +96,3 @@ $_ADDONLANG['cart_excluded_error'] = 'Za oddajo naročila potrdi, da se zavedaš
 
 $_ADDONLANG['date_format'] = 'd. m. Y';
 $_ADDONLANG['datetime_format'] = 'd. m. Y H:i:s';
-$_ADDONLANG['timezone_suffix'] = '(budimpeški čas)';

@@ -66,7 +66,7 @@ final class Eligibility
 
     /**
      * The end of the withdrawal period: the end of the 14th day after the day the contract was
-     * concluded (the day of conclusion is not counted), Budapest time.
+     * concluded (the day of conclusion is not counted), in the server's time zone.
      */
     public static function deadline(DateTimeImmutable $concludedAt): DateTimeImmutable
     {
@@ -89,7 +89,7 @@ final class Eligibility
         }
 
         $now = Clock::now();
-        $serverTz = new \DateTimeZone(date_default_timezone_get());
+        $serverTz = Clock::local();
         $since = $now->modify('-' . self::LOOKBACK_DAYS . ' days')->setTimezone($serverTz)->format(Clock::DB_FORMAT);
 
         $orders = Capsule::table('tblorders')
