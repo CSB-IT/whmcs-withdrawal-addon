@@ -86,6 +86,8 @@ The checkbox is part of the hook output of the checkout page, so it depends on t
 
 Domains are not covered here.
 
+The withdrawal notice (checkout page, order complete page, `{$withdrawal_notice}` in the Order Confirmation e-mail) is left out when the cart or order holds only products and addons from this setting and domains, as there is nothing to withdraw from. If the order cannot be determined, the notice is shown.
+
 ### Ticket
 
 Every statement opens a ticket (priority High) in the department chosen in the settings, without a ticket e-mail (the module sends its own receipt):
@@ -204,7 +206,7 @@ On a staging copy, or on the live system with a test client account:
 5. Logged in as the test client with a fresh, paid order (the service starts on payment): menu item under Support, button on the service page (none on domain pages), the item preselected from the button, withdraw from one item, then the whole order. Receipt in the client's e-mail history (Clients › Emails).
 6. Logged in, with another e-mail address: receipt to that address (also in the e-mail history), confirmation request to the account address.
 7. Admin page: try *In progress* on an unverified statement (refused), mark it as verified by hand, set *Completed*, check the event log and the ticket notes. Then cancel the test services and delete the test ticket by hand; the statements stay (test rows can be deleted directly in the database if needed).
-8. Checkout and order complete pages show the notice; the Order Confirmation e-mail contains it.
+8. Checkout and order complete pages show the notice; the Order Confirmation e-mail contains it. With only a domain, or only products from *Products without a right of withdrawal*, in the order, none of the three shows it.
 9. Put a product from *Products without a right of withdrawal* in the cart: the checkout page names it with a checkbox; the order cannot be placed without ticking it; after ticking, the activity log has the acknowledgement with the order number.
 
 ## Limitations

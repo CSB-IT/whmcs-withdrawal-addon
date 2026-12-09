@@ -9,6 +9,9 @@ use WHMCS\Database\Capsule;
  * withdrawal" setting, a warning naming them and a checkbox the customer must tick to place the
  * order (the express request for immediate performance and the acknowledgement that the right
  * of withdrawal does not apply). The acknowledgement is written to the activity log of the order.
+ *
+ * Also decides whether the withdrawal notice belongs to a cart or order at all: only when it holds
+ * at least one product or addon with a right of withdrawal (not only excluded items or domains).
  */
 final class CartNotice
 {
@@ -19,20 +22,16 @@ final class CartNotice
     private static array $acknowledged = [];
 
     /**
-     * Names of the cart items without a right of withdrawal, in the given language.
+     * Product and addon ids in the cart.
      *
      * Cart session (not documented by WHMCS): products[] with pid and addons (either
      * [['addonid' => 1, 'qty' => 1], ...] or [1, ...]); addons[] (addons ordered for an
      * existing service) with id.
      *
-     * @return string[]
+     * @return array{products: int[], addons: int[]}
      */
-    public static function excludedItems(string $language): array
+    private static function cartIds(): array
     {
-        $excluded = Config::idList('excluded_product_ids');
-        if (!$excluded['products'] && !$excluded['addons']) {
-            return [];
-        }
         $cart = $_SESSION['cart'] ?? [];
         $productIds = [];
         $addonIds = [];
@@ -45,6 +44,52 @@ final class CartNotice
         foreach ((array) ($cart['addons'] ?? []) as $addon) {
             $addonIds[] = (int) (is_array($addon) ? ($addon['id'] ?? $addon['addonid'] ?? 0) : $addon);
         }
+        return [
+            'products' => array_values(array_filter($productIds)),
+            'addons' => array_values(array_filter($addonIds)),
+        ];
+    }
+
+    /** True when some of the products and addons are not in the excluded list. */
+    private static function anyWithdrawable(array $productIds, array $addonIds): bool
+    {
+        $excluded = Config::idList('excluded_product_ids');
+        return (bool) array_diff($productIds, $excluded['products'])
+            || (bool) array_diff($addonIds, $excluded['addons']);
+    }
+
+    /** Whether the cart holds a product or addon with a right of withdrawal. */
+    public static function cartHasWithdrawable(): bool
+    {
+        $ids = self::cartIds();
+        return self::anyWithdrawable($ids['products'], $ids['addons']);
+    }
+
+    /** Whether a placed order holds a product or addon with a right of withdrawal; true when unknown. */
+    public static function orderHasWithdrawable(int $orderId): bool
+    {
+        if ($orderId <= 0) {
+            return true;
+        }
+        $productIds = Capsule::table('tblhosting')->where('orderid', $orderId)->pluck('packageid')->all();
+        $addonIds = Capsule::table('tblhostingaddons')->where('orderid', $orderId)->pluck('addonid')->all();
+        return self::anyWithdrawable(array_map('intval', $productIds), array_map('intval', $addonIds));
+    }
+
+    /**
+     * Names of the cart items without a right of withdrawal, in the given language.
+     *
+     * @return string[]
+     */
+    public static function excludedItems(string $language): array
+    {
+        $excluded = Config::idList('excluded_product_ids');
+        if (!$excluded['products'] && !$excluded['addons']) {
+            return [];
+        }
+        $ids = self::cartIds();
+        $productIds = $ids['products'];
+        $addonIds = $ids['addons'];
 
         $productIds = array_values(array_unique(array_intersect($productIds, $excluded['products'])));
         $addonIds = array_values(array_unique(array_intersect($addonIds, $excluded['addons'])));

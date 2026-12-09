@@ -42,6 +42,16 @@ function withdrawal_notice_html(string $language): string
     return Lang::t($language, 'checkout_notice', '<a href="' . $url . '">' . $url . '</a>');
 }
 
+/** The order of an Order Confirmation e-mail: {$order_id}, failing that {$order_number}; 0 when unknown. */
+function withdrawal_mail_order_id(array $mergeFields): int
+{
+    $orderId = (int) ($mergeFields['order_id'] ?? 0);
+    if (!$orderId && ($mergeFields['order_number'] ?? '') !== '') {
+        $orderId = (int) Capsule::table('tblorders')->where('ordernum', (string) $mergeFields['order_number'])->value('id');
+    }
+    return $orderId;
+}
+
 /** The "withdraw" box on a service page, while the service is within the period. */
 function withdrawal_item_box(int $clientId, string $key): string
 {
@@ -115,9 +125,13 @@ add_hook('ClientAreaProductDetailsOutput', 50, function ($vars) {
     }
 });
 
-// Checkout: pre-contractual information about the withdrawal function and where it is.
+// Checkout: pre-contractual information about the withdrawal function and where it is
+// (not when the cart holds only products without a right of withdrawal or domains).
 add_hook('ShoppingCartCheckoutOutput', 50, function ($vars) {
     try {
+        if (!CartNotice::cartHasWithdrawable()) {
+            return '';
+        }
         return '<div class="alert alert-info" role="note">' . withdrawal_notice_html(Lang::current()) . '</div>';
     } catch (\Throwable $e) {
         return withdrawal_hook_error('ShoppingCartCheckoutOutput', $e, '');
@@ -149,9 +163,12 @@ add_hook('AfterShoppingCartCheckout', 50, function ($vars) {
     }
 });
 
-// Order complete page: the same notice.
+// Order complete page: the same notice, on the same condition.
 add_hook('ShoppingCartCheckoutCompletePage', 50, function ($vars) {
     try {
+        if (!CartNotice::orderHasWithdrawable((int) ($vars['orderid'] ?? 0))) {
+            return '';
+        }
         return '<div class="alert alert-info text-left" role="note">' . withdrawal_notice_html(Lang::current()) . '</div>';
     } catch (\Throwable $e) {
         return withdrawal_hook_error('ShoppingCartCheckoutCompletePage', $e, '');
@@ -159,7 +176,8 @@ add_hook('ShoppingCartCheckoutCompletePage', 50, function ($vars) {
 });
 
 // Order Confirmation e-mail: the notice and {$withdrawal_url} merge fields
-// (the addon page adds the notice to the template with one click).
+// (the addon page adds the notice to the template with one click). The notice is empty when the
+// order holds only products without a right of withdrawal or domains.
 add_hook('EmailPreSend', 50, function ($vars) {
     try {
         if (($vars['messagename'] ?? '') !== EmailTemplates::ORDER_CONFIRMATION) {
@@ -168,7 +186,9 @@ add_hook('EmailPreSend', 50, function ($vars) {
         $clientId = (int) ($vars['mergefields']['client_id'] ?? $vars['relid'] ?? 0);
         return [
             'withdrawal_url' => Html::e(Config::publicUrl()),
-            EmailTemplates::NOTICE_FIELD => withdrawal_notice_html(Lang::forClient($clientId)),
+            EmailTemplates::NOTICE_FIELD => CartNotice::orderHasWithdrawable(withdrawal_mail_order_id((array) ($vars['mergefields'] ?? [])))
+                ? withdrawal_notice_html(Lang::forClient($clientId))
+                : '',
         ];
     } catch (\Throwable $e) {
         return withdrawal_hook_error('EmailPreSend', $e, []);
