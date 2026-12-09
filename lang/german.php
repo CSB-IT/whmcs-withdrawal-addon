@@ -91,6 +91,9 @@ $_ADDONLANG['button_item_help'] = 'Dieser Dienst ist noch in der Widerrufsfrist 
 $_ADDONLANG['button_item_help_pending'] = 'Sie können diesen Dienst noch widerrufen: Er ist noch nicht bereitgestellt, die Frist endet 14 Tage nach der Bereitstellung.';
 $_ADDONLANG['ticket_subject'] = 'Widerruf des Vertrags – %s';
 $_ADDONLANG['checkout_notice'] = 'Innerhalb der 14-tägigen Widerrufsfrist können Sie diese Bestellung ohne Angabe von Gründen widerrufen, auch online im Kundenbereich unter „Vertrag widerrufen“: %s';
+$_ADDONLANG['cart_excluded_notice'] = 'Für die folgenden Posten in Ihrem Warenkorb besteht kein Widerrufsrecht: %s. Mit dem Absenden Ihrer Bestellung verlangen Sie ausdrücklich, dass mit der Ausführung dieser Leistungen sofort begonnen wird, und nehmen zur Kenntnis, dass Sie diese nicht widerrufen können.';
+$_ADDONLANG['cart_excluded_ack'] = 'Ich nehme zur Kenntnis, dass für die oben genannten Posten kein Widerrufsrecht besteht, und verlange, dass mit der Ausführung sofort begonnen wird.';
+$_ADDONLANG['cart_excluded_error'] = 'Um die Bestellung abzuschließen, bestätigen Sie bitte, dass Sie zur Kenntnis nehmen, dass für die genannten Posten kein Widerrufsrecht besteht.';
 
 $_ADDONLANG['date_format'] = 'd.m.Y';
 $_ADDONLANG['datetime_format'] = 'd.m.Y H:i:s';

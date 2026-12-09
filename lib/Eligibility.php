@@ -396,7 +396,7 @@ final class Eligibility
         return Html::decode($name) . ($domain ? ' – ' . Html::decode($domain) : '');
     }
 
-    private static function productName(int $productId, string $fallback, string $language): string
+    public static function productName(int $productId, string $fallback, string $language): string
     {
         try {
             $name = \WHMCS\Product\Product::getProductName($productId, $fallback, $language);
@@ -409,7 +409,7 @@ final class Eligibility
         return $fallback !== '' ? $fallback : '#' . $productId;
     }
 
-    private static function addonName(int $addonId, string $fallback, string $language): string
+    public static function addonName(int $addonId, string $fallback, string $language): string
     {
         try {
             $name = \WHMCS\Product\Addon::getAddonName($addonId, $fallback, $language);

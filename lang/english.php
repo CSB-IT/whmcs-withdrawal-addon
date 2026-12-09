@@ -90,6 +90,9 @@ $_ADDONLANG['button_item_help'] = 'This service is still within the withdrawal p
 $_ADDONLANG['button_item_help_pending'] = 'You can still withdraw from this service: it has not started yet, and the deadline is 14 days after it starts.';
 $_ADDONLANG['ticket_subject'] = 'Withdrawal from contract – %s';
 $_ADDONLANG['checkout_notice'] = 'Within the 14-day withdrawal period you can withdraw from this order without giving a reason, also online, in the Client Area under "Withdraw from contract here": %s';
+$_ADDONLANG['cart_excluded_notice'] = 'The right of withdrawal does not apply to the following items in your cart: %s. By placing your order, you expressly request that performance of these services begins immediately and acknowledge that you cannot withdraw from them.';
+$_ADDONLANG['cart_excluded_ack'] = 'I acknowledge that the right of withdrawal does not apply to the items listed above, and I request that performance begins immediately.';
+$_ADDONLANG['cart_excluded_error'] = 'To place your order, please confirm that you acknowledge that the right of withdrawal does not apply to the items listed.';
 
 $_ADDONLANG['date_format'] = 'd/m/Y';
 $_ADDONLANG['datetime_format'] = 'd/m/Y H:i:s';

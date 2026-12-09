@@ -72,6 +72,12 @@ The start is the first matching activity log entry WHMCS itself writes after the
 
 Not listed (the client can still describe them in the "Other contract" field or use the guest form): renewals, upgrades, and items added by staff without an order.
 
+### Checkout: products without a right of withdrawal
+
+If the cart holds a product or addon from the *Products without a right of withdrawal* setting, the checkout page shows a warning naming them (in the customer's language) and a checkbox: the customer expressly requests immediate performance and acknowledges that the right of withdrawal does not apply to them. The order cannot be placed until it is ticked (`required` in the browser, and checked again on the server with `ShoppingCartValidateCheckout`). The acknowledgement goes into the activity log with the order and the client: `Withdrawal: order N placed with the acknowledgement that the right of withdrawal does not apply to: …`.
+
+The checkbox is part of the hook output of the checkout page (`{$hookOutput}`), which must be inside the checkout form, as it is in `standard_cart`. A cart template that does not show the hook output would block every order with such a product. Domains are not covered here.
+
 ### Ticket
 
 Every statement opens a ticket (priority High) in the department chosen in the settings, without a ticket e-mail (the module sends its own receipt):
@@ -109,7 +115,7 @@ Deactivating the module keeps all data, but the withdrawal function disappears f
 | API admin user | empty | Admin username for the localAPI calls (OpenTicket, AddTicketNote, SendEmail). Empty: the WHMCS default. |
 | Confirmation link valid for | 7 | days |
 | Guest statements per IP | 5 | per hour; 0 = no limit |
-| Products without a right of withdrawal | (empty) | product ids, comma separated (`a12` = product addon 12); not listed on the withdrawal page. Domains are never listed. New products without a right of withdrawal must be added by hand. |
+| Products without a right of withdrawal | (empty) | product ids, comma separated (`a12` = product addon 12); not listed on the withdrawal page, and at checkout the customer must acknowledge that the right of withdrawal does not apply to them. Domains are never listed. New products without a right of withdrawal must be added by hand. |
 
 ## E-mail templates
 
@@ -189,6 +195,7 @@ On a staging copy, or on the live system with a test client account:
 6. Logged in, with another e-mail address: receipt to that address (also in the e-mail history), confirmation request to the account address.
 7. Admin page: try *In progress* on an unverified statement (refused), mark it as verified by hand, set *Completed*, check the event log and the ticket notes. Then cancel the test services and delete the test ticket by hand; the statements stay (test rows can be deleted directly in the database if needed).
 8. Checkout and order complete pages show the notice; the Order Confirmation e-mail contains it.
+9. Put a product from *Products without a right of withdrawal* in the cart: the checkout page names it with a checkbox; the order cannot be placed without ticking it; after ticking, the activity log has the acknowledgement with the order number.
 
 ## Limitations
 

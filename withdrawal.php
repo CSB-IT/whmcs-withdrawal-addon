@@ -75,7 +75,7 @@ function withdrawal_config()
                 'Type' => 'text',
                 'Size' => '60',
                 'Default' => '',
-                'Description' => 'Product ids, comma separated (product addons: a12). Not listed on the withdrawal page. Domains are never listed. Example: 24, 25, a12',
+                'Description' => 'Product ids, comma separated (product addons: a12). Not listed on the withdrawal page; at checkout the customer must acknowledge that the right of withdrawal does not apply to them. Domains are never listed. Example: 24, 25, a12',
             ],
         ],
     ];

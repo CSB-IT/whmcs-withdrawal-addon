@@ -90,6 +90,9 @@ $_ADDONLANG['button_item_help'] = 'Ez a szolgáltatás még az elállási idősz
 $_ADDONLANG['button_item_help_pending'] = 'Ettől a szolgáltatástól még elállhatsz: még nem indult el, az elállási határidő az elindításától számított 14. nap.';
 $_ADDONLANG['ticket_subject'] = 'Elállás a szerződéstől – %s';
 $_ADDONLANG['checkout_notice'] = 'A rendeléstől a 14 napos elállási időszakban indoklás nélkül, online is elállhatsz az Ügyfélportálon, az „Elállás a szerződéstől” menüpontban: %s';
+$_ADDONLANG['cart_excluded_notice'] = 'A kosaradban lévő alábbi tételekre nem vonatkozik az elállási jog: %s. A megrendelés elküldésével kifejezetten kéred e szolgáltatások teljesítésének azonnali megkezdését, és tudomásul veszed, hogy ezektől nem állhatsz el.';
+$_ADDONLANG['cart_excluded_ack'] = 'Tudomásul veszem, hogy a fent felsorolt tételekre nem vonatkozik az elállási jog, és kérem a teljesítés azonnali megkezdését.';
+$_ADDONLANG['cart_excluded_error'] = 'A rendelés leadásához jelöld be, hogy tudomásul veszed: a felsorolt tételekre nem vonatkozik az elállási jog.';
 
 $_ADDONLANG['date_format'] = 'Y. m. d.';
 $_ADDONLANG['datetime_format'] = 'Y. m. d. H:i:s';

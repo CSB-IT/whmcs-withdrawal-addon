@@ -1,7 +1,7 @@
 <?php
 /**
- * Where the withdrawal function shows up: menu, footer, service page, checkout,
- * order complete page and the Order Confirmation e-mail. Also does the daily housekeeping.
+ * Where the withdrawal function shows up: menu, footer, service page, checkout (with the
+ * acknowledgement for products without a right of withdrawal), order complete page and the Order Confirmation e-mail. Also does the daily housekeeping.
  *
  * Every hook is wrapped so that an error here can never break a portal page.
  */
@@ -12,6 +12,7 @@ if (!defined('WHMCS')) {
 
 require_once __DIR__ . '/lib/autoload.php';
 
+use Withdrawal\CartNotice;
 use Withdrawal\Clock;
 use Withdrawal\Config;
 use Withdrawal\Eligibility;
@@ -120,6 +121,31 @@ add_hook('ShoppingCartCheckoutOutput', 50, function ($vars) {
         return '<div class="alert alert-info" role="note">' . withdrawal_notice_html(Lang::current()) . '</div>';
     } catch (\Throwable $e) {
         return withdrawal_hook_error('ShoppingCartCheckoutOutput', $e, '');
+    }
+});
+
+// Checkout: products without a right of withdrawal in the cart need a ticked acknowledgement.
+add_hook('ShoppingCartCheckoutOutput', 51, function ($vars) {
+    try {
+        return CartNotice::html(Lang::current());
+    } catch (\Throwable $e) {
+        return withdrawal_hook_error('ShoppingCartCheckoutOutput (excluded products)', $e, '');
+    }
+});
+
+add_hook('ShoppingCartValidateCheckout', 50, function ($vars) {
+    try {
+        return CartNotice::errors(Lang::current());
+    } catch (\Throwable $e) {
+        return withdrawal_hook_error('ShoppingCartValidateCheckout', $e, []);
+    }
+});
+
+add_hook('AfterShoppingCartCheckout', 50, function ($vars) {
+    try {
+        CartNotice::logOrder((int) ($vars['OrderID'] ?? 0));
+    } catch (\Throwable $e) {
+        withdrawal_hook_error('AfterShoppingCartCheckout', $e);
     }
 });
 
