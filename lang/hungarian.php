@@ -93,6 +93,7 @@ $_ADDONLANG['checkout_notice'] = 'A rendeléstől a 14 napos elállási időszak
 $_ADDONLANG['cart_excluded_notice'] = 'A kosaradban lévő alábbi tételekre nem vonatkozik az elállási jog: %s. A megrendelés elküldésével kifejezetten kéred e szolgáltatások teljesítésének azonnali megkezdését, és tudomásul veszed, hogy ezektől nem állhatsz el.';
 $_ADDONLANG['cart_excluded_ack'] = 'Tudomásul veszem, hogy a fent felsorolt tételekre nem vonatkozik az elállási jog, és kérem a teljesítés azonnali megkezdését.';
 $_ADDONLANG['cart_excluded_error'] = 'A rendelés leadásához jelöld be, hogy tudomásul veszed: a felsorolt tételekre nem vonatkozik az elállási jog.';
+$_ADDONLANG['cart_domain_notice'] = 'A domainnév regisztrációja valós időben történik, a szolgáltatás a domainnév nyilvántartásba vételével teljes egészében teljesül. A megrendelés elküldésével kifejezetten kéred a teljesítés azonnali megkezdését, és tudomásul veszed, hogy a regisztráció megtörténtét követően elveszíted a 14 napos elállási, illetve felmondási jogodat.';
 
 $_ADDONLANG['date_format'] = 'Y. m. d.';
 $_ADDONLANG['datetime_format'] = 'Y. m. d. H:i:s';

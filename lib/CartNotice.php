@@ -10,6 +10,9 @@ use WHMCS\Database\Capsule;
  * order (the express request for immediate performance and the acknowledgement that the right
  * of withdrawal does not apply). The acknowledgement is written to the activity log of the order.
  *
+ * Domain registrations get a warning of their own (no checkbox): registration is performed in
+ * full in real time, after which the right of withdrawal is lost.
+ *
  * Also decides whether the withdrawal notice belongs to a cart or order at all: only when it holds
  * at least one product or addon with a right of withdrawal (not only excluded items or domains).
  */
@@ -107,6 +110,27 @@ final class CartNotice
             }
         }
         return array_values(array_unique($names));
+    }
+
+    /** Whether the cart holds a domain registration (cart session: domains[] with type "register"). */
+    public static function cartHasDomainRegistration(): bool
+    {
+        foreach ((array) ($_SESSION['cart']['domains'] ?? []) as $domain) {
+            if (is_array($domain) && ($domain['type'] ?? '') === 'register') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The domain registration warning for the checkout page; '' without a domain registration. */
+    public static function domainHtml(string $language): string
+    {
+        if (!self::cartHasDomainRegistration()) {
+            return '';
+        }
+        return '<div class="alert alert-warning withdrawal-domain-notice" role="alert">'
+            . Html::e(Lang::t($language, 'cart_domain_notice')) . '</div>';
     }
 
     /** The warning and the checkbox for the checkout page; '' when nothing in the cart is excluded. */

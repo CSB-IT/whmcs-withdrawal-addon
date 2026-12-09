@@ -94,6 +94,7 @@ $_ADDONLANG['checkout_notice'] = 'Innerhalb der 14-tägigen Widerrufsfrist könn
 $_ADDONLANG['cart_excluded_notice'] = 'Für die folgenden Posten in Ihrem Warenkorb besteht kein Widerrufsrecht: %s. Mit dem Absenden Ihrer Bestellung verlangen Sie ausdrücklich, dass mit der Ausführung dieser Leistungen sofort begonnen wird, und nehmen zur Kenntnis, dass Sie diese nicht widerrufen können.';
 $_ADDONLANG['cart_excluded_ack'] = 'Ich nehme zur Kenntnis, dass für die oben genannten Posten kein Widerrufsrecht besteht, und verlange, dass mit der Ausführung sofort begonnen wird.';
 $_ADDONLANG['cart_excluded_error'] = 'Um die Bestellung abzuschließen, bestätigen Sie bitte, dass Sie zur Kenntnis nehmen, dass für die genannten Posten kein Widerrufsrecht besteht.';
+$_ADDONLANG['cart_domain_notice'] = 'Die Registrierung eines Domainnamens erfolgt in Echtzeit; die Dienstleistung ist mit der Registrierung der Domain vollständig erbracht. Mit dem Absenden Ihrer Bestellung verlangen Sie ausdrücklich, dass mit der Ausführung sofort begonnen wird, und bestätigen Ihre Kenntnis davon, dass Ihr 14-tägiges Widerrufsrecht mit Abschluss der Registrierung erlischt.';
 
 $_ADDONLANG['date_format'] = 'd.m.Y';
 $_ADDONLANG['datetime_format'] = 'd.m.Y H:i:s';
