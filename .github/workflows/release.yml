@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check PHP syntax
+        run: |
+          php --version
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Check that the tag matches the module version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          module=$(sed -nE "s/.*'version' => '([^']+)'.*/\1/p" withdrawal.php)
+          # v1.0 matches 1.0.0
+          normalize() { local v="$1"; while [ "$(tr -cd . <<<"$v" | wc -c)" -lt 2 ]; do v="$v.0"; done; echo "$v"; }
+          if [ "$(normalize "$tag")" != "$(normalize "$module")" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version '$module' in withdrawal.php"
+            exit 1
+          fi
+          echo "VERSION=$tag" >> "$GITHUB_ENV"
+
+      - name: Build the package
+        run: |
+          git archive --format=zip --prefix=withdrawal/ -o "withdrawal-$VERSION.zip" "$GITHUB_SHA"
+          unzip -l "withdrawal-$VERSION.zip"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "withdrawal-$VERSION.zip" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag

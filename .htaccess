@@ -1,0 +1,8 @@
+# Nothing in this module is meant to be fetched over the web: WHMCS includes the PHP files and
+# renders the templates itself. The public page is index.php?m=withdrawal in the WHMCS root.
+Require all denied
+
+# Except the logo, which the admin Addon Modules page loads as an image.
+<Files "logo.png">
+    Require all granted
+</Files>

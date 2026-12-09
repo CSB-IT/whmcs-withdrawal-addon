@@ -1,0 +1,14 @@
+<!-- Subject: Erősítsd meg az elállási nyilatkozatot ({$withdrawal_reference}) -->
+<p>Kedves {$client_first_name},</p>
+<p>Elállási nyilatkozat érkezett, amely a nálunk vezetett fiókodhoz tartozik, de nem bejelentkezve, vagy nem a fiókod e-mail-címével küldték el. Mielőtt feldolgoznánk, kérjük, erősítsd meg, hogy te küldted, vagy a nevedben küldték.</p>
+<p><strong>Nyilatkozat azonosítója:</strong> {$withdrawal_reference}<br /><strong>Elküldve:</strong> {$withdrawal_submitted}<br /><strong>A nyilatkozatban megadott név:</strong> {$withdrawal_name}<br /><strong>A nyilatkozatban megadott e-mail-cím:</strong> {$withdrawal_email}</p>
+{if $withdrawal_items}<p><strong>Érintett tételek:</strong></p>
+{$withdrawal_items}
+{/if}{if $withdrawal_identification}<p><strong>A szerződés azonosítására megadott adatok:</strong></p>
+{$withdrawal_identification}
+{/if}{if $withdrawal_has_details}<p>A nyilatkozat a küldő által írt leírást is tartalmaz a szerződésről. Ezt a levélben nem mutatjuk meg, munkatársunk ellenőrzi.</p>
+{/if}<p><strong>A jóváhagyással elállsz az alábbi szerződés(ek)től: megszüntetjük őket, és visszautaljuk a visszajáró összeget.</strong></p>
+<p><a href="{$withdrawal_verify_url}"><strong>Elállás jóváhagyása</strong></a></p>
+<p>A link egyszer használható, és ekkor jár le: {$withdrawal_verify_expires}. A nyilatkozat az eredeti elküldés időpontjával érvényes, a jóváhagyás ezen nem változtat.</p>
+<p>Ha nem te küldted, ne kattints a linkre, és jelezd az ügyfélszolgálatunknak. Jóváhagyás nélkül a nyilatkozat alapján semmit nem módosítunk a szolgáltatásaidon.</p>
+<p>{$signature}</p>

@@ -1,0 +1,14 @@
+<!-- Subject: Please confirm the withdrawal statement ({$withdrawal_reference}) -->
+<p>Dear {$client_first_name},</p>
+<p>We have received a withdrawal statement concerning your account with us, but it was sent without logging in, or it names an e-mail address other than your account's. Before we process it, please confirm that you sent it, or that it was sent on your behalf.</p>
+<p><strong>Statement reference:</strong> {$withdrawal_reference}<br /><strong>Sent:</strong> {$withdrawal_submitted}<br /><strong>Name in the statement:</strong> {$withdrawal_name}<br /><strong>E-mail address in the statement:</strong> {$withdrawal_email}</p>
+{if $withdrawal_items}<p><strong>Items concerned:</strong></p>
+{$withdrawal_items}
+{/if}{if $withdrawal_identification}<p><strong>Details given to identify the contract:</strong></p>
+{$withdrawal_identification}
+{/if}{if $withdrawal_has_details}<p>The statement also contains a description of the contract written by the sender. It is not shown in this e-mail; our staff will check it.</p>
+{/if}<p><strong>Confirming means that you withdraw from the contract(s) below: we will terminate them and refund the amount due.</strong></p>
+<p><a href="{$withdrawal_verify_url}"><strong>Confirm the withdrawal</strong></a></p>
+<p>The link can be used once and expires at {$withdrawal_verify_expires}. The statement counts as sent at its original time; confirming it does not change that.</p>
+<p>If you did not send it, do not click the link and let our support know. Without your confirmation we change nothing on your services on the basis of this statement.</p>
+<p>{$signature}</p>

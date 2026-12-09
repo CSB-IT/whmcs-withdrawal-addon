@@ -1,0 +1,14 @@
+<!-- Subject: Potrdi izjavo o odstopu ({$withdrawal_reference}) -->
+<p>Živjo {$client_first_name},</p>
+<p>prejeli smo izjavo o odstopu od pogodbe, ki se nanaša na tvoj račun pri nas, vendar je bila poslana brez prijave ali navaja drug e-poštni naslov od tistega v tvojem računu. Preden jo obdelamo, potrdi, da si jo poslal ti ali da je bila poslana v tvojem imenu.</p>
+<p><strong>Oznaka izjave:</strong> {$withdrawal_reference}<br /><strong>Poslano:</strong> {$withdrawal_submitted}<br /><strong>Ime v izjavi:</strong> {$withdrawal_name}<br /><strong>E-poštni naslov v izjavi:</strong> {$withdrawal_email}</p>
+{if $withdrawal_items}<p><strong>Zadevne postavke:</strong></p>
+{$withdrawal_items}
+{/if}{if $withdrawal_identification}<p><strong>Podatki za določitev pogodbe:</strong></p>
+{$withdrawal_identification}
+{/if}{if $withdrawal_has_details}<p>Izjava vsebuje tudi opis pogodbe, ki ga je napisal pošiljatelj. V tem sporočilu ga ne prikazujemo; preverili ga bodo naši sodelavci.</p>
+{/if}<p><strong>S potrditvijo odstopaš od spodaj navedene pogodbe oziroma pogodb: prekinili jih bomo in vrnili dolgovani znesek.</strong></p>
+<p><a href="{$withdrawal_verify_url}"><strong>Potrdi odstop od pogodbe</strong></a></p>
+<p>Povezavo lahko uporabiš enkrat, poteče pa: {$withdrawal_verify_expires}. Izjava velja kot oddana ob prvotnem času; potrditev tega ne spremeni.</p>
+<p>Če izjave nisi poslal ti, ne klikni povezave in obvesti našo podporo. Brez tvoje potrditve na podlagi te izjave ne spremenimo ničesar pri tvojih storitvah.</p>
+<p>{$signature}</p>

@@ -1,0 +1,14 @@
+<!-- Subject: Bitte bestätigen Sie die Widerrufserklärung ({$withdrawal_reference}) -->
+<p>Hallo {$client_first_name},</p>
+<p>wir haben eine Widerrufserklärung zu Ihrem Kundenkonto erhalten, die jedoch ohne Anmeldung gesendet wurde oder eine andere E-Mail-Adresse als die Ihres Kontos nennt. Bevor wir sie bearbeiten, bestätigen Sie bitte, dass Sie sie gesendet haben oder dass sie in Ihrem Namen gesendet wurde.</p>
+<p><strong>Kennung der Erklärung:</strong> {$withdrawal_reference}<br /><strong>Abgesendet:</strong> {$withdrawal_submitted}<br /><strong>Name in der Erklärung:</strong> {$withdrawal_name}<br /><strong>E-Mail-Adresse in der Erklärung:</strong> {$withdrawal_email}</p>
+{if $withdrawal_items}<p><strong>Betroffene Posten:</strong></p>
+{$withdrawal_items}
+{/if}{if $withdrawal_identification}<p><strong>Angaben zur Bestimmung des Vertrags:</strong></p>
+{$withdrawal_identification}
+{/if}{if $withdrawal_has_details}<p>Die Erklärung enthält außerdem eine vom Absender verfasste Beschreibung des Vertrags. Sie wird in dieser E-Mail nicht angezeigt; unsere Mitarbeiter prüfen sie.</p>
+{/if}<p><strong>Mit der Bestätigung widerrufen Sie den/die unten genannten Vertrag/Verträge: Wir beenden sie und erstatten den fälligen Betrag.</strong></p>
+<p><a href="{$withdrawal_verify_url}"><strong>Widerruf bestätigen</strong></a></p>
+<p>Der Link kann einmal verwendet werden und läuft ab am: {$withdrawal_verify_expires}. Die Erklärung gilt zum ursprünglichen Zeitpunkt als abgegeben; die Bestätigung ändert daran nichts.</p>
+<p>Wenn Sie die Erklärung nicht gesendet haben, klicken Sie nicht auf den Link und informieren Sie bitte unseren Support. Ohne Ihre Bestätigung ändern wir aufgrund dieser Erklärung nichts an Ihren Diensten.</p>
+<p>{$signature}</p>
