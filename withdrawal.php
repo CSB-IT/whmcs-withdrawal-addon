@@ -42,7 +42,7 @@ function withdrawal_config()
         'description' => 'Online withdrawal function (Directive 2011/83/EU Art. 11a, 45/2014. Korm. rendelet 22. §). Public page: index.php?m=withdrawal',
         'author' => 'CSB IT',
         'language' => 'english',
-        'version' => '1.0.0',
+        'version' => '1.1.0',
         'fields' => [
             'department_id' => [
                 'FriendlyName' => 'Ticket department',
