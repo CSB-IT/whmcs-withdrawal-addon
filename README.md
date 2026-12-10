@@ -107,7 +107,7 @@ Refunds must be made within 14 days of the submission, to the original payment m
 
 ## Installation
 
-1. Put the module into `modules/addons/withdrawal` of your WHMCS installation (the folder name must be `withdrawal`), e.g. download `withdrawal-<version>.zip` from the [releases](https://github.com/CSB-IT/whmcs-withdrawal-addon/releases) and unpack it in `modules/addons/`, or `git clone https://github.com/CSB-IT/whmcs-withdrawal-addon.git modules/addons/withdrawal`.
+1. Put the module into `modules/addons/withdrawal` of your WHMCS installation (the folder name must be `withdrawal`), e.g. download [`whmcs-withdrawal-addon.zip`](https://github.com/CSB-IT/whmcs-withdrawal-addon/releases/latest/download/whmcs-withdrawal-addon.zip) from the latest [release](https://github.com/CSB-IT/whmcs-withdrawal-addon/releases) and unpack it in `modules/addons/`, or `git clone https://github.com/CSB-IT/whmcs-withdrawal-addon.git modules/addons/withdrawal`.
 2. Create the ticket department for statements if it does not exist (Setup › Support › Support Departments), e.g. **Billing**.
 3. Setup › Addon Modules › **Withdrawal from Contract** › Activate. This creates the tables and the e-mail templates (see below). Then *Configure*: select the ticket department, check the other settings, and give access to the admin roles that handle refunds.
 4. Open Addons › Withdrawal from Contract and clear every warning at the top:
@@ -219,7 +219,7 @@ On a staging copy, or on the live system with a test client account:
 
 ## Releases
 
-Pushing a version tag (`v1.0`, `v1.1.0`, …) runs the GitHub workflow in `.github/workflows/release.yml`: it checks every PHP file with `php -l`, builds `withdrawal-<version>.zip` (one `withdrawal/` folder, ready to unpack in `modules/addons/`; files marked `export-ignore` in `.gitattributes` are left out) and publishes it as a GitHub release with generated notes. Keep `version` in `withdrawal.php` in step with the tag.
+Pushing a version tag (`v1.0`, `v1.1.0`, …) runs the GitHub workflow in `.github/workflows/release.yml`: it checks every PHP file with `php -l`, builds `whmcs-withdrawal-addon.zip` (no version in the name, so `releases/latest/download/whmcs-withdrawal-addon.zip` always gives the newest; one `withdrawal/` folder, ready to unpack in `modules/addons/`; files marked `export-ignore` in `.gitattributes` are left out) and publishes it as a GitHub release with generated notes. Keep `version` in `withdrawal.php` in step with the tag.
 
 ## License
 

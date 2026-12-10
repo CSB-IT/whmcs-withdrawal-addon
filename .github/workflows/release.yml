@@ -35,14 +35,14 @@ jobs:
 
       - name: Build the package
         run: |
-          git archive --format=zip --prefix=withdrawal/ -o "withdrawal-$VERSION.zip" "$GITHUB_SHA"
-          unzip -l "withdrawal-$VERSION.zip"
+          git archive --format=zip --prefix=withdrawal/ -o whmcs-withdrawal-addon.zip "$GITHUB_SHA"
+          unzip -l whmcs-withdrawal-addon.zip
 
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "withdrawal-$VERSION.zip" \
+          gh release create "$GITHUB_REF_NAME" whmcs-withdrawal-addon.zip \
             --repo "$GITHUB_REPOSITORY" \
             --title "$GITHUB_REF_NAME" \
             --generate-notes \
