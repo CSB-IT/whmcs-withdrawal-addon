@@ -90,10 +90,13 @@ $_ADDONLANG['button_item_help'] = 'Ez a szolgáltatás még az elállási idősz
 $_ADDONLANG['button_item_help_pending'] = 'Ettől a szolgáltatástól még elállhatsz: még nem indult el, az elállási határidő az elindításától számított 14. nap.';
 $_ADDONLANG['ticket_subject'] = 'Elállás a szerződéstől – %s';
 $_ADDONLANG['checkout_notice'] = 'A rendeléstől a 14 napos elállási időszakban indoklás nélkül, online is elállhatsz az Ügyfélportálon, az „Elállás a szerződéstől” menüpontban: %s';
+$_ADDONLANG['cart_ack_title'] = 'Elállási jog';
 $_ADDONLANG['cart_excluded_notice'] = 'A kosaradban lévő alábbi tételekre nem vonatkozik az elállási jog: %s. A megrendelés elküldésével kifejezetten kéred e szolgáltatások teljesítésének azonnali megkezdését, és tudomásul veszed, hogy ezektől nem állhatsz el.';
 $_ADDONLANG['cart_excluded_ack'] = 'Tudomásul veszem, hogy a fent felsorolt tételekre nem vonatkozik az elállási jog, és kérem a teljesítés azonnali megkezdését.';
 $_ADDONLANG['cart_excluded_error'] = 'A rendelés leadásához jelöld be, hogy tudomásul veszed: a felsorolt tételekre nem vonatkozik az elállási jog.';
 $_ADDONLANG['cart_domain_notice'] = 'A domainnév regisztrációja valós időben történik, a szolgáltatás a domainnév nyilvántartásba vételével teljes egészében teljesül. A megrendelés elküldésével kifejezetten kéred a teljesítés azonnali megkezdését, és tudomásul veszed, hogy a regisztráció megtörténtét követően elveszíted a 14 napos elállási, illetve felmondási jogodat.';
+$_ADDONLANG['cart_domain_ack'] = 'Kérem a domainnév azonnali regisztrációját, és tudomásul veszem, hogy a regisztrációt követően elveszítem a 14 napos elállási, illetve felmondási jogomat.';
+$_ADDONLANG['cart_domain_error'] = 'A rendelés leadásához jelöld be, hogy kéred a domainnév azonnali regisztrációját, és tudomásul veszed, hogy a regisztrációt követően elveszíted az elállási jogodat.';
 
 $_ADDONLANG['date_format'] = 'Y. m. d.';
 $_ADDONLANG['datetime_format'] = 'Y. m. d. H:i:s';

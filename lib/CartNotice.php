@@ -10,8 +10,13 @@ use WHMCS\Database\Capsule;
  * order (the express request for immediate performance and the acknowledgement that the right
  * of withdrawal does not apply). The acknowledgement is written to the activity log of the order.
  *
- * Domain registrations get a warning of their own (no checkbox): registration is performed in
- * full in real time, after which the right of withdrawal is lost.
+ * Domain registrations get a checkbox of their own: registration is performed in full in real
+ * time, after which the right of withdrawal is lost; the customer must tick that they request
+ * immediate performance and know this. Also written to the activity log of the order.
+ *
+ * Both are shown in one card with a heading (the look of the order form's terms of service box),
+ * each with its own checkbox; the card carries the withdrawal-ack class, so a cart template can
+ * place it apart from the rest of the hook output.
  *
  * Also decides whether the withdrawal notice belongs to a cart or order at all: only when it holds
  * at least one product or addon with a right of withdrawal (not only excluded items or domains).
@@ -21,8 +26,14 @@ final class CartNotice
     /** Name of the checkbox in the checkout form. */
     const FIELD = 'withdrawal_ack';
 
+    /** Name of the domain registration checkbox in the checkout form. */
+    const DOMAIN_FIELD = 'withdrawal_domain_ack';
+
     /** Names acknowledged in this request, for the activity log after checkout. */
     private static array $acknowledged = [];
+
+    /** Domain names acknowledged in this request, for the activity log after checkout. */
+    private static array $acknowledgedDomains = [];
 
     /**
      * Product and addon ids in the cart.
@@ -112,70 +123,120 @@ final class CartNotice
         return array_values(array_unique($names));
     }
 
-    /** Whether the cart holds a domain registration (cart session: domains[] with type "register"). */
-    public static function cartHasDomainRegistration(): bool
+    /**
+     * The domain names registered with the cart (cart session: domains[] with type "register" and
+     * domain).
+     *
+     * @return string[]
+     */
+    public static function cartDomainRegistrations(): array
     {
+        $names = [];
         foreach ((array) ($_SESSION['cart']['domains'] ?? []) as $domain) {
             if (is_array($domain) && ($domain['type'] ?? '') === 'register') {
-                return true;
+                $names[] = (string) ($domain['domain'] ?? '');
             }
         }
-        return false;
+        return $names;
     }
 
-    /** The domain registration warning for the checkout page; '' without a domain registration. */
-    public static function domainHtml(string $language): string
+    /** Whether the cart holds a domain registration. */
+    public static function cartHasDomainRegistration(): bool
     {
-        if (!self::cartHasDomainRegistration()) {
-            return '';
-        }
-        return '<div class="alert alert-warning withdrawal-domain-notice" role="alert">'
-            . Html::e(Lang::t($language, 'cart_domain_notice')) . '</div>';
+        return (bool) self::cartDomainRegistrations();
     }
 
-    /** The warning and the checkbox for the checkout page; '' when nothing in the cart is excluded. */
+    /** A notice paragraph and the checkbox the customer must tick under it. */
+    private static function ackSection(string $class, string $field, string $notice, string $label): string
+    {
+        $checked = !empty($_POST[$field]) ? ' checked' : '';
+        return '<div class="' . $class . '">'
+            . '<p>' . Html::e($notice) . '</p>'
+            . '<label class="checkbox mb-0"><input type="checkbox" name="' . $field . '" value="1" required' . $checked . '> '
+            . Html::e($label) . '</label>'
+            . '</div>';
+    }
+
+    /**
+     * The acknowledgements for the checkout page in one card with a heading, like the terms of
+     * service box of the order form: products without a right of withdrawal and domain
+     * registrations, each with its own checkbox; '' when the cart holds neither.
+     */
     public static function html(string $language): string
     {
+        $sections = [];
         $names = self::excludedItems($language);
-        if (!$names) {
+        if ($names) {
+            $sections[] = self::ackSection(
+                'withdrawal-cart-notice',
+                self::FIELD,
+                Lang::t($language, 'cart_excluded_notice', implode(', ', $names)),
+                Lang::t($language, 'cart_excluded_ack')
+            );
+        }
+        if (self::cartHasDomainRegistration()) {
+            $sections[] = self::ackSection(
+                'withdrawal-domain-notice',
+                self::DOMAIN_FIELD,
+                Lang::t($language, 'cart_domain_notice'),
+                Lang::t($language, 'cart_domain_ack')
+            );
+        }
+        if (!$sections) {
             return '';
         }
-        $checked = !empty($_POST[self::FIELD]) ? ' checked' : '';
-        return '<div class="alert alert-warning withdrawal-cart-notice" role="alert">'
-            . '<p>' . Html::e(Lang::t($language, 'cart_excluded_notice', implode(', ', $names))) . '</p>'
-            . '<label class="mb-0"><input type="checkbox" name="' . self::FIELD . '" value="1" required' . $checked . '> '
-            . Html::e(Lang::t($language, 'cart_excluded_ack')) . '</label>'
+        return '<div class="card mb-4 panel-danger withdrawal-ack">'
+            . '<div class="card-header"><h3 class="card-title m-0"><span class="fas fa-exclamation-triangle"></span> &nbsp; '
+            . Html::e(Lang::t($language, 'cart_ack_title')) . '</h3></div>'
+            . '<div class="card-body p-4">' . implode('<hr>', $sections) . '</div>'
             . '</div>';
     }
 
     /**
      * Errors for ShoppingCartValidateCheckout: the checkbox must be ticked when the cart holds
-     * excluded items.
+     * excluded items, and the domain checkbox when it holds a domain registration.
      *
      * @return string[]
      */
     public static function errors(string $language): array
     {
+        $errors = [];
         $names = self::excludedItems($language);
-        if (!$names) {
-            return [];
+        if ($names) {
+            if (empty($_POST[self::FIELD])) {
+                $errors[] = Lang::t($language, 'cart_excluded_error');
+            } else {
+                self::$acknowledged = $names;
+            }
         }
-        if (empty($_POST[self::FIELD])) {
-            return [Lang::t($language, 'cart_excluded_error')];
+        $domains = self::cartDomainRegistrations();
+        if ($domains) {
+            if (empty($_POST[self::DOMAIN_FIELD])) {
+                $errors[] = Lang::t($language, 'cart_domain_error');
+            } else {
+                self::$acknowledgedDomains = $domains;
+            }
         }
-        self::$acknowledged = $names;
-        return [];
+        return $errors;
     }
 
-    /** After checkout: the acknowledgement into the activity log, with the order. */
+    /** After checkout: the acknowledgements into the activity log, with the order. */
     public static function logOrder(int $orderId): void
     {
-        if (!self::$acknowledged || !$orderId) {
+        if ((!self::$acknowledged && !self::$acknowledgedDomains) || !$orderId) {
             return;
         }
         $clientId = (int) Capsule::table('tblorders')->where('id', $orderId)->value('userid');
-        logActivity('Withdrawal: order ' . $orderId . ' placed with the acknowledgement that the right of withdrawal'
-            . ' does not apply to: ' . implode(', ', self::$acknowledged), $clientId);
+        if (self::$acknowledged) {
+            logActivity('Withdrawal: order ' . $orderId . ' placed with the acknowledgement that the right of withdrawal'
+                . ' does not apply to: ' . implode(', ', self::$acknowledged), $clientId);
+        }
+        if (self::$acknowledgedDomains) {
+            logActivity('Withdrawal: order ' . $orderId . ' placed with the request for immediate registration and the'
+                . ' acknowledgement that the right of withdrawal is lost once registered: '
+                . implode(', ', array_filter(self::$acknowledgedDomains)), $clientId);
+        }
         self::$acknowledged = [];
+        self::$acknowledgedDomains = [];
     }
 }

@@ -90,10 +90,13 @@ $_ADDONLANG['button_item_help'] = 'Ta storitev je še v odstopnem roku (do: %s).
 $_ADDONLANG['button_item_help_pending'] = 'Od te storitve lahko še odstopiš: še ni začeta, odstopni rok pa je 14 dni od začetka.';
 $_ADDONLANG['ticket_subject'] = 'Odstop od pogodbe – %s';
 $_ADDONLANG['checkout_notice'] = 'V 14-dnevnem odstopnem roku lahko od tega naročila odstopiš brez navedbe razloga, tudi prek spleta v portalu za stranke pod »Kliknite tukaj za odstop od pogodbe«: %s';
+$_ADDONLANG['cart_ack_title'] = 'Pravica do odstopa od pogodbe';
 $_ADDONLANG['cart_excluded_notice'] = 'Za naslednje postavke v tvoji košarici pravica do odstopa od pogodbe ne velja: %s. Z oddajo naročila izrecno zahtevaš, da se izvajanje teh storitev začne takoj, in se zavedaš, da od njih ne moreš odstopiti.';
 $_ADDONLANG['cart_excluded_ack'] = 'Zavedam se, da za zgoraj navedene postavke pravica do odstopa od pogodbe ne velja, in zahtevam, da se izvajanje začne takoj.';
 $_ADDONLANG['cart_excluded_error'] = 'Za oddajo naročila potrdi, da se zavedaš, da za navedene postavke pravica do odstopa od pogodbe ne velja.';
 $_ADDONLANG['cart_domain_notice'] = 'Registracija imena domene poteka v realnem času, storitev pa je v celoti opravljena z vpisom domene v register. Z oddajo naročila izrecno zahtevaš, da se izvajanje začne takoj, in se zavedaš, da po opravljeni registraciji izgubiš 14-dnevno pravico do odstopa od pogodbe.';
+$_ADDONLANG['cart_domain_ack'] = 'Zahtevam takojšnjo registracijo imena domene in se zavedam, da po opravljeni registraciji izgubim 14-dnevno pravico do odstopa od pogodbe.';
+$_ADDONLANG['cart_domain_error'] = 'Za oddajo naročila potrdi, da zahtevaš takojšnjo registracijo imena domene in se zavedaš, da po opravljeni registraciji izgubiš pravico do odstopa od pogodbe.';
 
 $_ADDONLANG['date_format'] = 'd. m. Y';
 $_ADDONLANG['datetime_format'] = 'd. m. Y H:i:s';

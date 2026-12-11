@@ -84,7 +84,9 @@ The checkbox is part of the hook output of the checkout page, so it depends on t
 - If the hook output is missing, the checkbox never appears but the server still requires it: **every order with such a product is refused.** If it is shown outside the form, ticking it has no effect and the result is the same.
 - The items are read from the cart session (`$_SESSION['cart']`), which WHMCS does not document (see [Compatibility](#compatibility)).
 
-**Domain registrations** get a warning of their own on the checkout page, without a checkbox: registration is performed in full in real time, so by placing the order the customer requests immediate performance and loses the right of withdrawal once the domain is registered. Transfers and renewals get no warning.
+**Domain registrations** get a checkbox of their own on the checkout page: registration is performed in full in real time, so the customer must tick that they request immediate performance and lose the right of withdrawal once the domain is registered. The order cannot be placed until it is ticked (in the browser and on the server, as above, so the same template requirement applies: without the hook output inside the form, **every order with a domain registration is refused**). The activity log gets `Withdrawal: order N placed with the request for immediate registration and the acknowledgement that the right of withdrawal is lost once registered: example.com`. Transfers and renewals get no checkbox.
+
+Both acknowledgements are shown in one card with a heading, like the terms of service box of `standard_cart` (`card panel-danger`), each with its own checkbox (separated by a line when both apply). The card carries the `withdrawal-ack` class, so a customised cart template can show it apart from the rest of the hook output (for example under the terms of service), as long as it stays inside the form.
 
 The withdrawal notice (checkout page, order complete page, `{$withdrawal_notice}` in the Order Confirmation e-mail) is left out when the cart or order holds only products and addons from this setting and domains, as there is nothing to withdraw from. If the order cannot be determined, the notice is shown.
 
@@ -190,8 +192,8 @@ Written for WHMCS 8.13 on PHP 8.1+ (enums, readonly properties), using documente
 | `Smarty` class (Smarty 3/4) | rendering direct mails | simple built-in renderer |
 | Captcha setting names in `tblconfiguration` | guest captcha | no captcha (honeypot + rate limit) |
 | Addon template in `templates/clientarea.tpl` | client page | as WHMCS's official sample addon |
-| Cart session `$_SESSION['cart']` (`products[].pid`, `products[].addons`, `addons[].id`, `domains[].type`) | products without a right of withdrawal and domain registrations in the cart | no warning and no checkbox at checkout; orders go through without the acknowledgement |
-| `{$hookOutput}` inside the checkout form of the cart template (as in `standard_cart`) | the acknowledgement checkbox at checkout | orders with products without a right of withdrawal cannot be placed |
+| Cart session `$_SESSION['cart']` (`products[].pid`, `products[].addons`, `addons[].id`, `domains[].type`) | products without a right of withdrawal and domain registrations in the cart | no checkboxes at checkout; orders go through without the acknowledgements |
+| `{$hookOutput}` inside the checkout form of the cart template (as in `standard_cart`) | the acknowledgement checkboxes at checkout | orders with products without a right of withdrawal or with a domain registration cannot be placed |
 
 WHMCS 9 moves to Smarty 4 and PHP 8.2+; the templates use no removed Smarty features.
 
@@ -206,7 +208,7 @@ On a staging copy, or on the live system with a test client account:
 5. Logged in as the test client with a fresh, paid order (the service starts on payment): menu item under Support, button on the service page (none on domain pages), the item preselected from the button, withdraw from one item, then the whole order. Receipt in the client's e-mail history (Clients › Emails).
 6. Logged in, with another e-mail address: receipt to that address (also in the e-mail history), confirmation request to the account address.
 7. Admin page: try *In progress* on an unverified statement (refused), mark it as verified by hand, set *Completed*, check the event log and the ticket notes. Then cancel the test services and delete the test ticket by hand; the statements stay (test rows can be deleted directly in the database if needed).
-8. Checkout and order complete pages show the notice; the Order Confirmation e-mail contains it. A domain registration in the cart adds the domain warning at checkout. With only a domain, or only products from *Products without a right of withdrawal*, in the order, none of the three shows it.
+8. Checkout and order complete pages show the notice; the Order Confirmation e-mail contains it. A domain registration in the cart adds the domain checkbox at checkout; the order cannot be placed without ticking it, and after ticking the activity log has the acknowledgement with the domain name. With only a domain, or only products from *Products without a right of withdrawal*, in the order, none of the three shows it.
 9. Put a product from *Products without a right of withdrawal* in the cart: the checkout page names it with a checkbox; the order cannot be placed without ticking it; after ticking, the activity log has the acknowledgement with the order number.
 
 ## Limitations

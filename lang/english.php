@@ -90,10 +90,13 @@ $_ADDONLANG['button_item_help'] = 'This service is still within the withdrawal p
 $_ADDONLANG['button_item_help_pending'] = 'You can still withdraw from this service: it has not started yet, and the deadline is 14 days after it starts.';
 $_ADDONLANG['ticket_subject'] = 'Withdrawal from contract – %s';
 $_ADDONLANG['checkout_notice'] = 'Within the 14-day withdrawal period you can withdraw from this order without giving a reason, also online, in the Client Area under "Withdraw from contract here": %s';
+$_ADDONLANG['cart_ack_title'] = 'Right of withdrawal';
 $_ADDONLANG['cart_excluded_notice'] = 'The right of withdrawal does not apply to the following items in your cart: %s. By placing your order, you expressly request that performance of these services begins immediately and acknowledge that you cannot withdraw from them.';
 $_ADDONLANG['cart_excluded_ack'] = 'I acknowledge that the right of withdrawal does not apply to the items listed above, and I request that performance begins immediately.';
 $_ADDONLANG['cart_excluded_error'] = 'To place your order, please confirm that you acknowledge that the right of withdrawal does not apply to the items listed.';
 $_ADDONLANG['cart_domain_notice'] = 'Domain name registration is processed in real time, and the service is fully performed once the domain has been registered. By placing your order, you expressly request that performance begins immediately and acknowledge that you will lose your 14-day right of withdrawal once the registration is complete.';
+$_ADDONLANG['cart_domain_ack'] = 'I request that the domain name is registered immediately, and I acknowledge that I will lose my 14-day right of withdrawal once it is registered.';
+$_ADDONLANG['cart_domain_error'] = 'To place your order, please confirm that you request the immediate registration of the domain name and acknowledge that you will lose your right of withdrawal once it is registered.';
 
 $_ADDONLANG['date_format'] = 'd/m/Y';
 $_ADDONLANG['datetime_format'] = 'd/m/Y H:i:s';

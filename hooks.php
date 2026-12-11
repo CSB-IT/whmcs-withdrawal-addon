@@ -1,8 +1,7 @@
 <?php
 /**
  * Where the withdrawal function shows up: menu, footer, service page, checkout (with the
- * acknowledgement for products without a right of withdrawal and the domain registration
- * warning), order complete page and the Order Confirmation e-mail. Also does the daily housekeeping.
+ * acknowledgements for products without a right of withdrawal and for domain registrations), order complete page and the Order Confirmation e-mail. Also does the daily housekeeping.
  *
  * Every hook is wrapped so that an error here can never break a portal page.
  */
@@ -139,21 +138,14 @@ add_hook('ShoppingCartCheckoutOutput', 50, function ($vars) {
     }
 });
 
-// Checkout: products without a right of withdrawal in the cart need a ticked acknowledgement.
+// Checkout: products without a right of withdrawal and domain registrations (performed in full in
+// real time, so the right of withdrawal is lost) in the cart need a ticked acknowledgement each,
+// shown in one card.
 add_hook('ShoppingCartCheckoutOutput', 51, function ($vars) {
     try {
         return CartNotice::html(Lang::current());
     } catch (\Throwable $e) {
-        return withdrawal_hook_error('ShoppingCartCheckoutOutput (excluded products)', $e, '');
-    }
-});
-
-// Checkout: domain registration is performed in full in real time, so the right of withdrawal is lost.
-add_hook('ShoppingCartCheckoutOutput', 52, function ($vars) {
-    try {
-        return CartNotice::domainHtml(Lang::current());
-    } catch (\Throwable $e) {
-        return withdrawal_hook_error('ShoppingCartCheckoutOutput (domains)', $e, '');
+        return withdrawal_hook_error('ShoppingCartCheckoutOutput (acknowledgements)', $e, '');
     }
 });
 
