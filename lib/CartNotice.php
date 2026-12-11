@@ -15,8 +15,9 @@ use WHMCS\Database\Capsule;
  * immediate performance and know this. Also written to the activity log of the order.
  *
  * Both are shown in one card with a heading (the look of the order form's terms of service box),
- * each with its own checkbox; the card carries the withdrawal-ack class, so a cart template can
- * place it apart from the rest of the hook output.
+ * each with its own checkbox, under the withdrawal notice (where and how to withdraw; no checkbox,
+ * only when the cart holds something with a right of withdrawal). The card carries the
+ * withdrawal-ack class, so a cart template can place it apart from the rest of the hook output.
  *
  * Also decides whether the withdrawal notice belongs to a cart or order at all: only when it holds
  * at least one product or addon with a right of withdrawal (not only excluded items or domains).
@@ -146,6 +147,12 @@ final class CartNotice
         return (bool) self::cartDomainRegistrations();
     }
 
+    /** The pre-contractual notice: where and how the withdrawal function can be used (the menu name is the link). */
+    public static function noticeHtml(string $language): string
+    {
+        return Lang::t($language, 'checkout_notice', '<a href="' . Html::e(Config::publicUrl()) . '">', '</a>');
+    }
+
     /** A notice paragraph and the checkbox the customer must tick under it. */
     private static function ackSection(string $class, string $field, string $notice, string $label): string
     {
@@ -158,13 +165,17 @@ final class CartNotice
     }
 
     /**
-     * The acknowledgements for the checkout page in one card with a heading, like the terms of
-     * service box of the order form: products without a right of withdrawal and domain
-     * registrations, each with its own checkbox; '' when the cart holds neither.
+     * The checkout card with a heading, like the terms of service box of the order form: the
+     * withdrawal notice when the cart holds something with a right of withdrawal, then the
+     * acknowledgements for products without a right of withdrawal and for domain registrations,
+     * each with its own checkbox; '' when none of them applies.
      */
     public static function html(string $language): string
     {
         $sections = [];
+        if (self::cartHasWithdrawable()) {
+            $sections[] = '<div class="withdrawal-notice"><p class="mb-0">' . self::noticeHtml($language) . '</p></div>';
+        }
         $names = self::excludedItems($language);
         if ($names) {
             $sections[] = self::ackSection(

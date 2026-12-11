@@ -38,7 +38,7 @@ function withdrawal_hook_error(string $hook, \Throwable $e, $fallback = null)
 /** The pre-contractual notice: where and how the withdrawal function can be used (the menu name is the link). */
 function withdrawal_notice_html(string $language): string
 {
-    return Lang::t($language, 'checkout_notice', '<a href="' . Html::e(Config::publicUrl()) . '">', '</a>');
+    return CartNotice::noticeHtml($language);
 }
 
 /** The order of an Order Confirmation e-mail: {$order_id}, failing that {$order_number}; 0 when unknown. */
@@ -124,27 +124,15 @@ add_hook('ClientAreaProductDetailsOutput', 50, function ($vars) {
     }
 });
 
-// Checkout: pre-contractual information about the withdrawal function and where it is
-// (not when the cart holds only products without a right of withdrawal or domains).
-add_hook('ShoppingCartCheckoutOutput', 50, function ($vars) {
-    try {
-        if (!CartNotice::cartHasWithdrawable()) {
-            return '';
-        }
-        return '<div class="alert alert-info withdrawal-notice" role="note">' . withdrawal_notice_html(Lang::current()) . '</div>';
-    } catch (\Throwable $e) {
-        return withdrawal_hook_error('ShoppingCartCheckoutOutput', $e, '');
-    }
-});
-
-// Checkout: products without a right of withdrawal and domain registrations (performed in full in
-// real time, so the right of withdrawal is lost) in the cart need a ticked acknowledgement each,
-// shown in one card.
+// Checkout, in one card: the pre-contractual information about the withdrawal function and where it
+// is (not when the cart holds only products without a right of withdrawal or domains), and a ticked
+// acknowledgement each for products without a right of withdrawal and for domain registrations
+// (performed in full in real time, so the right of withdrawal is lost).
 add_hook('ShoppingCartCheckoutOutput', 51, function ($vars) {
     try {
         return CartNotice::html(Lang::current());
     } catch (\Throwable $e) {
-        return withdrawal_hook_error('ShoppingCartCheckoutOutput (acknowledgements)', $e, '');
+        return withdrawal_hook_error('ShoppingCartCheckoutOutput', $e, '');
     }
 });
 
