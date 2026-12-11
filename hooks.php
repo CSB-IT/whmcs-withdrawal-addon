@@ -35,11 +35,10 @@ function withdrawal_hook_error(string $hook, \Throwable $e, $fallback = null)
     return $fallback;
 }
 
-/** The pre-contractual notice: where and how the withdrawal function can be used. */
+/** The pre-contractual notice: where and how the withdrawal function can be used (the menu name is the link). */
 function withdrawal_notice_html(string $language): string
 {
-    $url = Html::e(Config::publicUrl());
-    return Lang::t($language, 'checkout_notice', '<a href="' . $url . '">' . $url . '</a>');
+    return Lang::t($language, 'checkout_notice', '<a href="' . Html::e(Config::publicUrl()) . '">', '</a>');
 }
 
 /** The order of an Order Confirmation e-mail: {$order_id}, failing that {$order_number}; 0 when unknown. */
@@ -132,7 +131,7 @@ add_hook('ShoppingCartCheckoutOutput', 50, function ($vars) {
         if (!CartNotice::cartHasWithdrawable()) {
             return '';
         }
-        return '<div class="alert alert-info" role="note">' . withdrawal_notice_html(Lang::current()) . '</div>';
+        return '<div class="alert alert-info withdrawal-notice" role="note">' . withdrawal_notice_html(Lang::current()) . '</div>';
     } catch (\Throwable $e) {
         return withdrawal_hook_error('ShoppingCartCheckoutOutput', $e, '');
     }
@@ -171,7 +170,7 @@ add_hook('ShoppingCartCheckoutCompletePage', 50, function ($vars) {
         if (!CartNotice::orderHasWithdrawable((int) ($vars['orderid'] ?? 0))) {
             return '';
         }
-        return '<div class="alert alert-info text-left" role="note">' . withdrawal_notice_html(Lang::current()) . '</div>';
+        return '<div class="alert alert-info text-left withdrawal-notice" role="note">' . withdrawal_notice_html(Lang::current()) . '</div>';
     } catch (\Throwable $e) {
         return withdrawal_hook_error('ShoppingCartCheckoutCompletePage', $e, '');
     }
